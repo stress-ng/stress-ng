@@ -34,7 +34,7 @@ struct cpu_model_t {
 	unsigned int __cpu_vendor;
 	unsigned int __cpu_type;
 	unsigned int __cpu_subtype;
-	unsigned int __cpu_features[1];
+	unsigned int __cpu_features[2];
 };
 
 extern struct cpu_model_t __cpu_model;

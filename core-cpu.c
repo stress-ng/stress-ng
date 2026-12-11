@@ -1026,12 +1026,18 @@ void OPTIMIZE3 stress_cpu_fp_subnormals_enable(void)
  *  libgcc's CPU description. The resolvers GCC emits for target_clones
  *  call __cpu_indicator_init() and then compare __cpu_model.__cpu_subtype
  *  to pick an "arch=" clone. Layout is fixed by the libgcc ABI.
+ *
+ *  GCC builds its own __cpu_model declaration for __builtin_cpu_is() and
+ *  __builtin_cpu_supports() with __cpu_features declared as an array of
+ *  index type 0..1, i.e. two elements, not one. LTO type merging flags a
+ *  smaller declaration as a type mismatch, so the array bound must be 2
+ *  here to match the compiler generated type.
  */
 struct __processor_model {
 	unsigned int __cpu_vendor;
 	unsigned int __cpu_type;
 	unsigned int __cpu_subtype;
-	unsigned int __cpu_features[1];
+	unsigned int __cpu_features[2];
 };
 
 extern struct __processor_model __cpu_model;
